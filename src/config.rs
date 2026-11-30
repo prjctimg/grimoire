@@ -18,14 +18,14 @@ struct RawConfig {
     pub task: IndexMap<String, Sigil>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct GrimoireConfig {
     pub version: String,
     pub ingredients: IndexMap<String, String>,
     pub sigils: IndexMap<String, Sigil>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 pub struct Sigil {
     pub description: Option<String>,
     pub language: Option<String>,
@@ -39,7 +39,7 @@ pub struct Sigil {
     pub silent: bool,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Deserialize)]
 #[serde(untagged)]
 pub enum ArgDef {
     Simple(String),
